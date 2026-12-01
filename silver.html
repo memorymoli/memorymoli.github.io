@@ -510,7 +510,6 @@
     .cat-mind { background-color: #CCFBF1; border-color: #99F6E4; color: #0F766E; }
     .cat-sing { background-color: #FFF7ED; border-color: #FED7AA; color: #C2410C; }
     .cat-laugh { background-color: #FEF9C3; border-color: #FDE047; color: #A16207; }
-    .cat-travel { background-color: #E0F2FE; border-color: #7DD3FC; color: #0369A1; }
     .cat-feedback { background-color: #FEF3C7; border-color: #FCD34D; color: #B45309; }
 
     /* ==========================================================
@@ -946,7 +945,7 @@
     <div class="sub-title">銀髮備忘錄</div>
   </header>
 
-  <!-- 置頂「使用教學」大按鈕（位於銀髮備忘錄正下方） -->
+  <!-- 置頂「使用教學」大按鈕（移到銀髮備忘錄正下方） -->
   <div class="top-guide-wrap">
     <button type="button" class="top-guide-btn" onclick="openGuideModal()">
       <span class="icon">📖</span>
@@ -1062,7 +1061,7 @@
         </div>
       </div>
 
-      <!-- 6. 心靈有方（每次點入都隨機不同嚴定暹演講） -->
+      <!-- 6. 心靈有方（每次點入都隨機不同嚴定暹老師在奉元書院演講） -->
       <button type="button" class="life-box-full cat-mind" onclick="openRandomMind()">
         <span class="icon">🧘</span>
         <span>心靈有方</span>
@@ -1080,13 +1079,7 @@
         <span>每日一笑</span>
       </button>
 
-      <!-- 9. 銀髮旅遊介紹（每次點入都隨機不同旅遊介紹） -->
-      <button type="button" class="life-box-full cat-travel" onclick="openRandomTravel()">
-        <span class="icon">🚌</span>
-        <span>銀髮旅遊介紹</span>
-      </button>
-
-      <!-- 10. 備忘錄改善建議 -->
+      <!-- 9. 備忘錄改善建議 -->
       <button class="life-box-full cat-feedback" onclick="openFeedbackModal()">
         <span class="icon">🎙️</span>
         <span>備忘錄改善建議</span>
@@ -1305,18 +1298,18 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
-    // 心靈有方：每次點擊隨機開啟不同「嚴定暹」演講
+    // 心靈有方：每次點擊隨機開啟不同「嚴定暹老師在奉元書院的演講」
     const MIND_TOPICS = [
-      "嚴定暹 演講 國學智慧 人生修養",
-      "嚴定暹 演講 養生之道 樂齡健康",
-      "嚴定暹 演講 情緒管理 心靈平靜",
-      "嚴定暹 演講 處世哲學 幸福人生",
-      "嚴定暹 演講 孫子兵法 生活智慧",
-      "嚴定暹 演講 易經 人生大智慧",
-      "嚴定暹 演講 莊子 逍遙自在人生",
-      "嚴定暹 演講 論語 快樂生活哲學",
-      "嚴定暹 演講 家庭和諧 親子溝通",
-      "嚴定暹 演講 銀髮族 優雅慢老智慧"
+      "嚴定暹 奉元書院 演講",
+      "嚴定暹 奉元書院 論語",
+      "嚴定暹 奉元書院 易經",
+      "嚴定暹 奉元書院 莊子",
+      "嚴定暹 奉元書院 老子",
+      "嚴定暹 奉元書院 孫子兵法",
+      "嚴定暹 奉元書院 詩經",
+      "嚴定暹 奉元書院 國學 人生智慧",
+      "嚴定暹 奉元書院 養生 修身",
+      "嚴定暹 奉元書院 孟子 處世智慧"
     ];
     let lastMindIndex = -1;
 
@@ -1377,31 +1370,6 @@
       }
       lastLaughIndex = idx;
       const query = encodeURIComponent(LAUGH_TOPICS[idx]);
-      window.open(`https://www.youtube.com/results?search_query=${query}`, '_blank', 'noopener,noreferrer');
-    }
-
-    // 銀髮旅遊介紹：每次點擊隨機不同旅遊介紹
-    const TRAVEL_TOPICS = [
-      "台灣 銀髮族 輕鬆旅遊 景點推薦",
-      "台灣好行 樂齡一日遊 美食景點介紹",
-      "台灣 無障礙 平緩步道 森林浴旅遊介紹",
-      "宜蘭 礁溪 溫泉美食 銀髮族慢活旅遊",
-      "花蓮 台東 縱谷海岸 銀髮族輕鬆慢遊",
-      "日月潭 溪頭 阿里山 樂齡避暑旅遊介紹",
-      "台南 鹿港 懷舊古蹟 老街美食慢遊",
-      "台灣 季節賞花 秘境景點 輕鬆一日遊",
-      "台灣 懷舊鐵道 火車小旅行 景點介紹",
-      "澎湖 金門 離島輕鬆慢活 銀髮旅遊介紹"
-    ];
-    let lastTravelIndex = -1;
-
-    function openRandomTravel() {
-      let idx = Math.floor(Math.random() * TRAVEL_TOPICS.length);
-      if (idx === lastTravelIndex) {
-        idx = (idx + 1) % TRAVEL_TOPICS.length;
-      }
-      lastTravelIndex = idx;
-      const query = encodeURIComponent(TRAVEL_TOPICS[idx]);
       window.open(`https://www.youtube.com/results?search_query=${query}`, '_blank', 'noopener,noreferrer');
     }
 

@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- 資安防護 1：內容安全政策 (CSP)，白名單鎖定合法來源，阻擋不明惡意腳本 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com; img-src 'self' data: https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <!-- 資安防護 2：防釣魚嵌入與資料外洩標頭 -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="no-referrer">
   <!-- 測試階段防爬蟲收錄 -->
   <meta name="robots" content="noindex, nofollow">
   <!-- 強制淺色護眼模式 -->

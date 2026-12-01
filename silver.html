@@ -582,7 +582,7 @@
       margin-top: 2px;
     }
 
-    /* LINE親友或留存按鈕獨立滿版特大字 */
+    /* 傳 LINE 給親友按鈕獨立滿版特大字 */
     .btn-line-huge {
       display: flex;
       align-items: center;
@@ -623,7 +623,7 @@
     .btn-speak { background: #F1F5F9; border: 3px solid #94A3B8; color: #0F172A; }
     .btn-del { background: #FFF1F2; border: 3px solid #FDA4AF; color: #BE123C; }
 
-    /* 精簡版服務免責、防詐騙與隱私聲明區塊 */
+    /* 免責、防詐騙與隱私聲明區塊（精實詳盡版） */
     .disclaimer-box {
       container-type: inline-size;
       width: 100%;
@@ -634,25 +634,25 @@
       padding: 14px 12px;
       margin-top: 4px;
       color: #1E293B;
-      font-size: clamp(16px, 4.8cqw, 19px);
-      line-height: 1.5;
+      font-size: clamp(16px, 4.9cqw, 19px);
+      line-height: 1.52;
       font-weight: 600;
     }
     .disclaimer-title {
-      font-size: clamp(19px, 5.8cqw, 23px);
+      font-size: clamp(20px, 6cqw, 24px);
       font-weight: 900;
       color: #0F172A;
       margin-bottom: 8px;
     }
     .disclaimer-box p {
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
     .official-url-badge {
       display: block;
       background-color: #FEF2F2;
       border: 2px solid #DC2626;
       color: #B91C1C;
-      font-size: clamp(15px, 4.6cqw, 18px);
+      font-size: clamp(15px, 4.7cqw, 18px);
       font-weight: 900;
       padding: 6px 8px;
       border-radius: 8px;
@@ -673,26 +673,27 @@
       z-index: 2000;
       justify-content: center;
       align-items: center;
-      padding: 10px;
+      padding: 8px;
     }
     .modal-card {
       container-type: inline-size;
       background-color: #FFFFFF;
       width: 100%;
-      max-width: 510px;
-      max-height: 92vh;
+      max-width: 515px;
+      max-height: 94vh;
       overflow-y: auto;
       border-radius: 24px;
-      padding: 18px 14px;
+      padding: 18px 12px;
       border: 4px solid #0284C7;
       box-shadow: 0 15px 35px rgba(0,0,0,0.45);
     }
     .modal-title {
-      font-size: clamp(28px, 8.8cqw, 38px);
+      font-size: clamp(32px, 10.2cqw, 44px);
       font-weight: 900;
       color: #0F172A;
       text-align: center;
       margin-bottom: 14px;
+      line-height: 1.2;
       text-wrap: balance;
     }
 
@@ -704,7 +705,7 @@
       padding: 16px 12px;
       margin: 12px 0 16px 0;
       text-align: center;
-      font-size: clamp(26px, 8.2cqw, 34px);
+      font-size: clamp(28px, 8.8cqw, 36px);
       font-weight: 900;
       color: #92400E;
       line-height: 1.4;
@@ -804,78 +805,71 @@
       text-wrap: balance;
     }
 
-    /* 圖文並茂特大字使用教學專用樣式 */
+    /* ==========================================================
+       圖文並茂特大字使用教學專用樣式（全區字體放到最大）
+       ========================================================== */
     .play-guide-btn {
       width: 100%;
       background: linear-gradient(145deg, #10B981, #059669);
       color: #FFFFFF;
       border: none;
-      font-size: clamp(24px, 7.6cqw, 32px);
+      font-size: clamp(28px, 9cqw, 38px);
       font-weight: 900;
-      padding: 18px 10px;
-      border-radius: 16px;
+      padding: 20px 10px;
+      border-radius: 18px;
       cursor: pointer;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      margin-bottom: 18px;
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.35);
+      line-height: 1.25;
     }
     .guide-card {
       background-color: #F8FAFC;
-      border: 3px solid #CBD5E1;
-      border-radius: 18px;
-      padding: 16px 12px;
-      margin-bottom: 14px;
+      border: 4px solid #CBD5E1;
+      border-radius: 20px;
+      padding: 18px 12px;
+      margin-bottom: 16px;
     }
     .guide-card.highlight {
       background-color: #ECFDF5;
       border-color: #10B981;
     }
-    .guide-header-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .guide-big-icon {
-      font-size: clamp(38px, 12cqw, 50px);
-      line-height: 1;
-      flex-shrink: 0;
-    }
     .guide-step-title {
-      font-size: clamp(24px, 7.6cqw, 32px);
+      font-size: clamp(30px, 9.6cqw, 40px);
       font-weight: 900;
       color: #0F172A;
       line-height: 1.25;
+      margin-bottom: 10px;
     }
     .guide-step-body {
-      font-size: clamp(22px, 6.8cqw, 28px);
+      font-size: clamp(27px, 8.6cqw, 36px);
       color: #1E293B;
-      font-weight: 800;
-      line-height: 1.45;
+      font-weight: 900;
+      line-height: 1.4;
     }
     .guide-visual-box {
       background-color: #FFFFFF;
-      border: 2px dashed #94A3B8;
-      border-radius: 12px;
-      padding: 10px;
-      margin-top: 10px;
+      border: 3px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 14px 10px;
+      margin-top: 12px;
       text-align: center;
-      font-size: clamp(20px, 6.2cqw, 25px);
+      font-size: clamp(26px, 8.2cqw, 34px);
       font-weight: 900;
       color: #0369A1;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .guide-mini-pills {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 8px;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
     }
     .mini-pill {
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: clamp(19px, 5.8cqw, 23px);
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: clamp(27px, 8.8cqw, 36px);
       font-weight: 900;
+      text-align: center;
     }
 
     .close-modal-btn {
@@ -883,12 +877,13 @@
       background-color: #334155;
       color: #FFFFFF;
       border: none;
-      font-size: clamp(24px, 7.6cqw, 32px);
+      font-size: clamp(28px, 9cqw, 38px);
       font-weight: 900;
-      padding: 18px 8px;
-      border-radius: 16px;
+      padding: 20px 8px;
+      border-radius: 18px;
       cursor: pointer;
       margin-top: 6px;
+      line-height: 1.25;
     }
   </style>
 </head>
@@ -1054,28 +1049,28 @@
     </div>
   </div>
 
-  <!-- 精簡版服務免責、防詐騙與隱私聲明區塊 -->
+  <!-- 免責、防詐騙與隱私聲明區塊（精實詳盡版） -->
   <div class="disclaimer-box">
     <div class="disclaimer-title">⚖️ 免責、防詐騙與隱私聲明</div>
-    <p>1. <strong>防詐騙認明正版網址</strong>（切勿點擊仿冒假網站或輸入帳密）：
+    <p>1. <strong>防詐騙認明正版網址</strong>（本站免費且<strong>絕不會</strong>主動索取銀行帳號、密碼、驗證碼或要求匯款，請認明唯一網址）：
       <span class="official-url-badge">https://memorymoli.github.io/silver</span>
     </p>
-    <p>2. <strong>零個資留存</strong>：所有紀錄僅存於您個人手機瀏覽器，本站不蒐集或上傳任何個資。</p>
-    <p>3. <strong>醫療與提醒說明</strong>：用藥與回診請遵照醫師指示；關螢幕大聲鬧鐘建議直接對手機說「Hey Google / Hey Siri 設定鬧鐘」。</p>
-    <p style="margin-bottom:0;">4. <strong>外部連結免責</strong>：第三方網站內容與服務由各該機構自行負責。</p>
+    <p>2. <strong>隱私與本機儲存</strong>：所有備忘紀錄僅儲存在您個人手機瀏覽器中，本站無雲端主機、絕不蒐集或外流個資（若清除瀏覽器紀錄會一併清除資料）。</p>
+    <p>3. <strong>醫療與鬧鐘免責</strong>：本工具僅供生活備忘輔助，不構成醫療診斷，用藥與回診請務必遵照醫師指示；重要定時提醒請搭配手機內建鬧鐘（Hey Google / Hey Siri）確保響鈴。</p>
+    <p style="margin-bottom:0;">4. <strong>外部連結聲明</strong>：頁面內之政府機關、叫車及影音等第三方網站，其內容、隱私與服務責任均由各該機構自行負責。</p>
   </div>
 
   <!-- 語音設鬧鐘教學彈窗（自動判斷蘋果 iPhone 或安卓手機） -->
   <div class="modal-overlay" id="voice-alarm-modal" onclick="if(event.target === this) closeVoiceAlarmModal()">
     <div class="modal-card" style="border-color: #D97706;">
       <div class="modal-title" style="color: #B45309;">🗣️ 關螢幕也會大聲叫的秘訣</div>
-      <div style="font-size: clamp(22px, 6.8cqw, 28px); font-weight: 900; color: #1E293B; line-height: 1.45; text-align: center;">
+      <div style="font-size: clamp(24px, 7.6cqw, 32px); font-weight: 900; color: #1E293B; line-height: 1.45; text-align: center;">
         長按手機側邊<strong>【電源鍵】</strong>（或直接喊出），對手機講這句話：
       </div>
       <div class="voice-phrase-box" id="voice-alarm-phrase">
         「Hey Google，設定 15 點 鬧鐘」
       </div>
-      <div style="font-size: clamp(20px, 6.2cqw, 25px); font-weight: 800; color: #475569; text-align: center; line-height: 1.4; margin-bottom: 14px;">
+      <div style="font-size: clamp(22px, 6.8cqw, 28px); font-weight: 800; color: #475569; text-align: center; line-height: 1.4; margin-bottom: 14px;">
         手機內建時鐘就會自動幫您設好大聲鬧鐘，關螢幕放口袋也 100% 準時響鈴！
       </div>
       <button type="button" class="play-guide-btn" id="replay-voice-phrase-btn" style="background: linear-gradient(145deg, #D97706, #B45309);">🔊 再念一次口訣給我聽</button>
@@ -1113,31 +1108,25 @@
     </div>
   </div>
 
-  <!-- 圖文並茂特大字使用教學視窗 -->
+  <!-- 圖文並茂特大字使用教學視窗（字體全面放到最大） -->
   <div class="modal-overlay" id="guide-modal" onclick="if(event.target === this) closeGuideModal()">
     <div class="modal-card" style="border-color: #10B981;">
       <div class="modal-title">📖 美茉莉使用教學</div>
       <button class="play-guide-btn" onclick="playFullVoiceGuide()">🔊 點這裡，語音念給您聽</button>
 
       <div class="guide-card highlight">
-        <div class="guide-header-row">
-          <span class="guide-big-icon">📱</span>
-          <div class="guide-step-title" style="color: #047857;">先把「美茉莉」放到手機桌面</div>
-        </div>
+        <div class="guide-step-title" style="color: #047857;">📱 先把「美茉莉」放到手機桌面</div>
         <div class="guide-step-body">
           以後就像點 App 一樣，全螢幕打開就能用，沒網路也能看清單！
         </div>
         <div class="guide-visual-box" style="color:#065F46; border-color:#10B981;">
-          🤖 <strong>安卓手機</strong>：點選單 <strong>【⋮ / 三條線】</strong> ➔ 選 <strong>【加到主畫面】</strong><br>
+          🤖 <strong>安卓手機</strong>：點選單 <strong>【⋮ / 三條線】</strong> ➔ 選 <strong>【加到主畫面】</strong><br><br>
           🍎 <strong>蘋果手機</strong>：點下方中間 <strong>【↑】</strong> ➔ 選 <strong>【加入主畫面】</strong>
         </div>
       </div>
 
       <div class="guide-card">
-        <div class="guide-header-row">
-          <span class="guide-big-icon">👆</span>
-          <div class="guide-step-title">第一步：點大按鈕直接說話</div>
-        </div>
+        <div class="guide-step-title">👆 第一步：點大按鈕直接說話</div>
         <div class="guide-step-body">
           不用打字！直接點下面任一個彩色大按鈕，聽到聲音後就開始講話：
         </div>
@@ -1150,29 +1139,23 @@
       </div>
 
       <div class="guide-card">
-        <div class="guide-header-row">
-          <span class="guide-big-icon">🗣️</span>
-          <div class="guide-step-title">第二步：關螢幕也要大聲響鬧鐘</div>
-        </div>
+        <div class="guide-step-title">🗣️ 第二步：關螢幕也要響鬧鐘</div>
         <div class="guide-step-body">
           重要吃藥或回診，請長按手機<strong>【電源鍵】</strong>，直接對手機講一句話：
         </div>
         <div class="guide-visual-box" style="color:#92400E; border-color:#F59E0B; background:#FEF3C7;">
-          🤖 安卓講：「<strong>Hey Google，設定下午 3 點鬧鐘</strong>」<br>
-          🍎 蘋果講：「<strong>Hey Siri，設定下午 3 點鬧鐘</strong>」
+          🤖 安卓講：<br>「<strong>Hey Google，設定下午 3 點鬧鐘</strong>」<br><br>
+          🍎 蘋果講：<br>「<strong>Hey Siri，設定下午 3 點鬧鐘</strong>」
         </div>
       </div>
 
       <div class="guide-card">
-        <div class="guide-header-row">
-          <span class="guide-big-icon">📲</span>
-          <div class="guide-step-title">第三步：傳 LINE 給家人或留存</div>
-        </div>
+        <div class="guide-step-title">📲 第三步：傳 LINE 給親友</div>
         <div class="guide-step-body">
-          在下方清單中，按綠色大按鈕就能直接傳 LINE 告訴家人或存進 Keep 筆記：
+          在下方清單中，按綠色大按鈕就能直接傳 LINE 告訴親友或自己留存：
         </div>
         <div class="guide-visual-box" style="background:#06C755; color:#FFFFFF; border:none;">
-          📲 傳 LINE 給家人或留存
+          📲 傳 LINE 給親友
         </div>
       </div>
 
@@ -1771,7 +1754,7 @@
             </div>
             <div class="note-text">${safeText}</div>
             ${voiceAlarmBtnHtml}
-            <a href="${lineUrl}" target="_blank" rel="noopener noreferrer" class="btn-line-huge">📲 傳 LINE 給家人或留存</a>
+            <a href="${lineUrl}" target="_blank" rel="noopener noreferrer" class="btn-line-huge">📲 傳 LINE 給親友</a>
             <div class="note-bottom-actions">
               <button class="btn-speak" onclick="speak('${safeCategory}提醒：${safeText}')">🔊 念出來聽</button>
               <button class="btn-del" onclick="deleteNote(${n.id})">🗑️ 刪除</button>
@@ -1795,7 +1778,7 @@
     }
 
     function playFullVoiceGuide() {
-      const fullText = `歡迎使用美茉莉銀髮備忘錄！想把美茉莉放到手機桌面，安卓手機請點選單，選加到主畫面。蘋果手機請點下方中間分享鈕，選加入主畫面。使用時，第一步，直接點選一般日常、回診、運動健身或吃藥這四個大按鈕，聽到提示音後就開始講話！第二步，如果重要吃藥或回診，希望關螢幕也會大聲響鬧鐘，請長按手機側邊電源鍵，直接對手機說：${VOICE_ASSISTANT_NAME}，設定下午三點鬧鐘！第三步，按綠色特大按鈕，就能傳 LINE 給家人或存進 Keep 筆記留存囉！`;
+      const fullText = `歡迎使用美茉莉銀髮備忘錄！想把美茉莉放到手機桌面，安卓手機請點選單，選加到主畫面。蘋果手機請點下方中間分享鈕，選加入主畫面。使用時，第一步，直接點選一般日常、回診、運動健身或吃藥這四個大按鈕，聽到提示音後就開始講話！第二步，如果重要吃藥或回診，希望關螢幕也會大聲響鬧鐘，請長按手機側邊電源鍵，直接對手機說：${VOICE_ASSISTANT_NAME}，設定下午三點鬧鐘！第三步，按綠色特大按鈕，就能傳 LINE 給親友囉！`;
       speak(fullText);
     }
 

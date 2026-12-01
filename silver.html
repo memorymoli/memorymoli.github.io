@@ -14,7 +14,7 @@
   <!-- 強制淺色護眼模式 -->
   <meta name="color-scheme" content="light only">
   <!-- PWA 桌面全螢幕與主題色設定 -->
-  <meta name="theme-color" content="#10B981">
+  <meta name="theme-color" content="#059669">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="美茉莉">
@@ -37,10 +37,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     }
 
-    /* 暖燕麥米白護眼底色 */
+    /* 溫和護眼暖亞麻燕麥底色（柔和不刺眼） */
     body {
-      background-color: #F5F1EB !important;
-      color: #0F172A !important;
+      background-color: #E7E0D3 !important;
+      color: #1C1917 !important;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -88,7 +88,7 @@
     .weather-temp {
       font-size: clamp(32px, 10.8cqw, 48px);
       font-weight: 900;
-      color: #FFFFFF;
+      color: #F8FAFC;
       white-space: nowrap;
       line-height: 1.1;
     }
@@ -116,7 +116,7 @@
       line-height: 1.1;
     }
 
-    /* 主副標題設計 */
+    /* 主副標題設計（溫潤翡翠綠與深磚紅，不刺眼） */
     header {
       container-type: inline-size;
       text-align: center;
@@ -126,19 +126,19 @@
     }
     h1 {
       font-size: clamp(42px, 14cqw, 60px);
-      color: #10B981;
+      color: #059669;
       letter-spacing: 2px;
       font-weight: 900;
       line-height: 1.12;
-      text-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+      text-shadow: 0 2px 6px rgba(5, 150, 105, 0.18);
     }
     .sub-title {
       font-size: clamp(30px, 10.5cqw, 46px);
-      color: #DC2626;
+      color: #B91C1C;
       font-weight: 900;
       letter-spacing: 3px;
       margin-top: 4px;
-      text-shadow: 0 2px 6px rgba(220, 38, 38, 0.18);
+      text-shadow: 0 2px 5px rgba(185, 28, 28, 0.14);
     }
 
     /* 置頂「使用教學」醒目大按鈕（位於銀髮備忘錄下方） */
@@ -163,7 +163,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      box-shadow: 0 5px 14px rgba(190, 24, 93, 0.16);
+      box-shadow: 0 5px 14px rgba(190, 24, 93, 0.14);
       -webkit-tap-highlight-color: transparent;
       line-height: 1.2;
     }
@@ -179,7 +179,7 @@
       width: 100%;
       max-width: 520px;
       background-color: #ECFDF5;
-      border: 3px solid #10B981;
+      border: 3px solid #059669;
       border-radius: 18px;
       padding: 12px;
       margin-bottom: 14px;
@@ -187,7 +187,7 @@
     }
     .pwa-install-btn {
       width: 100%;
-      background: linear-gradient(145deg, #10B981, #059669);
+      background: linear-gradient(145deg, #059669, #047857);
       color: #FFFFFF;
       border: none;
       font-size: clamp(22px, 7cqw, 30px);
@@ -195,25 +195,25 @@
       padding: 14px 10px;
       border-radius: 14px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
     }
 
-    /* 區塊卡片共通樣式 */
+    /* 區塊卡片共通樣式（溫潤象牙奶霜底，取代刺眼純白） */
     .app-card {
       container-type: inline-size;
       width: 100%;
       max-width: 520px;
-      background-color: #FFFFFF;
-      border: 3px solid #E2E8F0;
+      background-color: #FAF6EE;
+      border: 3px solid #D6CEC0;
       border-radius: 22px;
       padding: 16px 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      box-shadow: 0 6px 18px rgba(41, 37, 36, 0.07);
       margin-bottom: 18px;
       overflow: hidden;
     }
     .section-label {
       font-size: clamp(28px, 9.5cqw, 40px);
-      color: #0F172A;
+      color: #1C1917;
       margin-bottom: 14px;
       font-weight: 900;
       text-align: center;
@@ -244,7 +244,7 @@
       gap: 14px;
       text-align: center;
       min-height: 90px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
       -webkit-tap-highlight-color: transparent;
       transition: all 0.2s ease;
       overflow: hidden;
@@ -261,10 +261,10 @@
     .cat-med { background-color: #FFE4E6; border-color: #FDA4AF; color: #BE123C; }
 
     .memo-box-full.active {
-      outline: 5px solid #0F172A;
+      outline: 5px solid #292524;
       outline-offset: -2px;
       transform: scale(1.01);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 6px 18px rgba(41, 37, 36, 0.22);
     }
 
     .memo-box-full.recording-card {
@@ -309,33 +309,33 @@
       max-width: 100%;
     }
 
-    /* 純打字輸入區 */
+    /* 純打字輸入區（溫和米白底） */
     .sub-input-label {
       font-size: clamp(24px, 7.8cqw, 32px);
-      color: #1E293B;
+      color: #292524;
       margin-top: 4px;
       margin-bottom: 10px;
       font-weight: 900;
     }
     .text-input-full {
       width: 100%;
-      background-color: #F8FAFC;
-      border: 3px solid #CBD5E1;
+      background-color: #F3EDE1;
+      border: 3px solid #C7BEB0;
       border-radius: 14px;
-      color: #0F172A;
+      color: #1C1917;
       font-size: clamp(22px, 7cqw, 30px);
       font-weight: 900;
       padding: 16px 12px;
       outline: none;
       margin-bottom: 16px;
     }
-    .text-input-full:focus { border-color: #0284C7; background-color: #FFFFFF; }
+    .text-input-full:focus { border-color: #0284C7; background-color: #FCF9F2; }
 
     /* 特大字手動鬧鐘按鈕 */
     .alarm-trigger-btn {
       width: 100%;
-      background-color: #F8FAFC;
-      border: 3px solid #64748B;
+      background-color: #F3EDE1;
+      border: 3px solid #78716C;
       border-radius: 16px;
       padding: 16px 12px;
       margin-bottom: 18px;
@@ -347,7 +347,7 @@
     }
     .alarm-trigger-label {
       font-size: clamp(22px, 7cqw, 30px);
-      color: #1E293B;
+      color: #292524;
       font-weight: 900;
       white-space: nowrap;
     }
@@ -368,7 +368,7 @@
       padding: 18px 8px;
       border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
       line-height: 1.2;
       text-wrap: balance;
     }
@@ -396,7 +396,7 @@
       text-decoration: none;
       text-align: center;
       min-height: 94px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
       -webkit-tap-highlight-color: transparent;
       transition: all 0.2s ease;
       line-height: 1.25;
@@ -424,30 +424,30 @@
     /* 居家無障礙與計程車叫車 */
     .facility-card-full {
       width: 100%;
-      background-color: #F8FAFC;
-      border: 4px solid #94A3B8;
-      color: #0F172A;
+      background-color: #F3EDE1;
+      border: 4px solid #A8A29E;
+      color: #1C1917;
       padding: 16px 10px;
       border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
       overflow: hidden;
     }
     .taxi-card-full {
       width: 100%;
-      background-color: #FEF9C3;
-      border: 4px solid #EAB308;
-      color: #713F12;
+      background-color: #FEF3C7;
+      border: 4px solid #D97706;
+      color: #78350F;
       padding: 16px 10px;
       border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
       overflow: hidden;
     }
     .facility-title {
@@ -478,7 +478,7 @@
       border-radius: 12px;
       text-decoration: none;
       text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.16);
       line-height: 1.2;
       overflow: hidden;
     }
@@ -500,20 +500,20 @@
       border-radius: 14px;
       text-decoration: none;
       text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.16);
       line-height: 1.2;
     }
 
     .cat-nou { background-color: #E0E7FF; border-color: #C7D2FE; color: #3730A3; }
-    .link-box { background-color: #F8FAFC; border: 4px solid #CBD5E1; color: #1E293B; }
+    .link-box { background-color: #F3EDE1; border: 4px solid #C7BEB0; color: #292524; }
     .cat-fraud { background-color: #FEE2E2; border-color: #FCA5A5; color: #991B1B; }
     .cat-mind { background-color: #CCFBF1; border-color: #99F6E4; color: #0F766E; }
-    .cat-sing { background-color: #FFF7ED; border-color: #FED7AA; color: #C2410C; }
+    .cat-sing { background-color: #FFEDD5; border-color: #FED7AA; color: #C2410C; }
     .cat-laugh { background-color: #FEF9C3; border-color: #FDE047; color: #A16207; }
     .cat-feedback { background-color: #FEF3C7; border-color: #FCD34D; color: #B45309; }
 
     /* ==========================================================
-       記下的行程清單：整區字體全部放到最大（銀髮無障礙特大字版）
+       記下的行程清單：整區字體全部放到最大（溫和象牙奶霜底）
        ========================================================== */
     .list-container {
       container-type: inline-size;
@@ -526,14 +526,14 @@
     }
     .list-header {
       font-size: clamp(32px, 10.5cqw, 44px);
-      color: #0F172A;
-      border-bottom: 4px solid #94A3B8;
+      color: #1C1917;
+      border-bottom: 4px solid #A8A29E;
       padding-bottom: 10px;
       font-weight: 900;
       text-align: center;
     }
     .empty-list-msg {
-      color: #475569;
+      color: #57534E;
       text-align: center;
       margin: 18px 0;
       font-size: clamp(28px, 9.2cqw, 38px);
@@ -541,14 +541,14 @@
       line-height: 1.3;
     }
     .note-card {
-      background-color: #FFFFFF;
-      border: 4px solid #CBD5E1;
+      background-color: #FAF6EE;
+      border: 4px solid #D6CEC0;
       border-radius: 22px;
       padding: 18px 14px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      box-shadow: 0 6px 16px rgba(41, 37, 36, 0.07);
       overflow: hidden;
     }
     .note-top-row {
@@ -557,7 +557,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      border-bottom: 2px solid #E2E8F0;
+      border-bottom: 2px solid #E7E0D3;
       padding-bottom: 10px;
     }
     .cat-tag {
@@ -581,7 +581,7 @@
     }
     .note-text {
       font-size: clamp(34px, 11cqw, 46px);
-      color: #0F172A;
+      color: #1C1917;
       font-weight: 900;
       line-height: 1.3;
       word-break: break-word;
@@ -595,8 +595,8 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      background: linear-gradient(145deg, #F59E0B, #D97706);
-      border: 3px solid #B45309;
+      background: linear-gradient(145deg, #D97706, #B45309);
+      border: 3px solid #92400E;
       color: #FFFFFF;
       font-size: clamp(24px, 7.8cqw, 33px);
       font-weight: 900;
@@ -604,7 +604,7 @@
       border-radius: 16px;
       cursor: pointer;
       text-align: center;
-      box-shadow: 0 5px 14px rgba(217, 119, 6, 0.3);
+      box-shadow: 0 5px 14px rgba(180, 83, 9, 0.28);
       line-height: 1.25;
     }
     .btn-voice-alarm-tip small {
@@ -621,8 +621,8 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      background-color: #06C755;
-      border: 3px solid #05A848;
+      background-color: #05B34C;
+      border: 3px solid #049640;
       color: #FFFFFF;
       font-size: clamp(28px, 9.2cqw, 38px);
       font-weight: 900;
@@ -630,7 +630,7 @@
       border-radius: 16px;
       text-decoration: none;
       text-align: center;
-      box-shadow: 0 5px 14px rgba(6, 199, 85, 0.35);
+      box-shadow: 0 5px 14px rgba(5, 179, 76, 0.3);
       line-height: 1.2;
     }
 
@@ -652,20 +652,20 @@
       width: 100%;
       overflow: hidden;
     }
-    .btn-speak { background: #F1F5F9; border: 3px solid #94A3B8; color: #0F172A; }
+    .btn-speak { background: #EFE9DD; border: 3px solid #A8A29E; color: #1C1917; }
     .btn-del { background: #FFF1F2; border: 3px solid #FDA4AF; color: #BE123C; }
 
-    /* 免責、防詐騙與隱私聲明區塊（精實詳盡版） */
+    /* 免責、防詐騙與隱私聲明區塊 */
     .disclaimer-box {
       container-type: inline-size;
       width: 100%;
       max-width: 520px;
-      background-color: #EAE5DC;
-      border: 2px solid #C8C0B2;
+      background-color: #DDD5C7;
+      border: 2px solid #BFB5A4;
       border-radius: 16px;
       padding: 14px 12px;
       margin-top: 4px;
-      color: #1E293B;
+      color: #292524;
       font-size: clamp(16px, 4.9cqw, 19px);
       line-height: 1.52;
       font-weight: 600;
@@ -673,7 +673,7 @@
     .disclaimer-title {
       font-size: clamp(20px, 6cqw, 24px);
       font-weight: 900;
-      color: #0F172A;
+      color: #1C1917;
       margin-bottom: 8px;
     }
     .disclaimer-box p {
@@ -693,7 +693,7 @@
       text-align: center;
     }
 
-    /* 通用彈出視窗樣式 */
+    /* 通用彈出視窗樣式（溫潤象牙奶霜底，夜間看教學不刺眼） */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -701,7 +701,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(15, 23, 42, 0.85);
+      background-color: rgba(28, 25, 23, 0.85);
       z-index: 2000;
       justify-content: center;
       align-items: center;
@@ -709,7 +709,7 @@
     }
     .modal-card {
       container-type: inline-size;
-      background-color: #FFFFFF;
+      background-color: #FAF6EE;
       width: 100%;
       max-width: 515px;
       max-height: 94vh;
@@ -722,7 +722,7 @@
     .modal-title {
       font-size: clamp(32px, 10.2cqw, 44px);
       font-weight: 900;
-      color: #0F172A;
+      color: #1C1917;
       text-align: center;
       margin-bottom: 14px;
       line-height: 1.2;
@@ -732,7 +732,7 @@
     /* 語音設鬧鐘口訣卡片樣式 */
     .voice-phrase-box {
       background-color: #FEF3C7;
-      border: 4px solid #F59E0B;
+      border: 4px solid #D97706;
       border-radius: 18px;
       padding: 16px 12px;
       margin: 12px 0 16px 0;
@@ -757,10 +757,10 @@
       margin-bottom: 16px;
     }
     .num-pick-btn {
-      background-color: #F1F5F9;
-      border: 3px solid #CBD5E1;
+      background-color: #EFE9DD;
+      border: 3px solid #C7BEB0;
       border-radius: 14px;
-      color: #0F172A;
+      color: #1C1917;
       font-size: clamp(24px, 7.8cqw, 36px);
       font-weight: 900;
       padding: 14px 2px;
@@ -808,13 +808,13 @@
     .feedback-textarea {
       width: 100%;
       min-height: 130px;
-      background-color: #F8FAFC;
-      border: 3px solid #CBD5E1;
+      background-color: #F3EDE1;
+      border: 3px solid #C7BEB0;
       border-radius: 16px;
       padding: 14px;
       font-size: clamp(24px, 7.6cqw, 32px);
       font-weight: 900;
-      color: #0F172A;
+      color: #1C1917;
       margin-bottom: 14px;
       outline: none;
       line-height: 1.35;
@@ -822,9 +822,9 @@
     .send-line-oa-btn {
       display: block;
       width: 100%;
-      background-color: #06C755;
+      background-color: #05B34C;
       color: #FFFFFF;
-      border: 3px solid #05A848;
+      border: 3px solid #049640;
       font-size: clamp(26px, 8.4cqw, 36px);
       font-weight: 900;
       padding: 22px 10px;
@@ -833,16 +833,16 @@
       cursor: pointer;
       margin-bottom: 12px;
       line-height: 1.3;
-      box-shadow: 0 6px 16px rgba(6, 199, 85, 0.35);
+      box-shadow: 0 6px 16px rgba(5, 179, 76, 0.3);
       text-wrap: balance;
     }
 
     /* ==========================================================
-       圖文並茂特大字使用教學專用樣式（全區字體放到最大、長輩易懂版）
+       圖文並茂特大字使用教學專用樣式（溫和護眼版）
        ========================================================== */
     .play-guide-btn {
       width: 100%;
-      background: linear-gradient(145deg, #10B981, #059669);
+      background: linear-gradient(145deg, #059669, #047857);
       color: #FFFFFF;
       border: none;
       font-size: clamp(28px, 9cqw, 38px);
@@ -851,40 +851,40 @@
       border-radius: 18px;
       cursor: pointer;
       margin-bottom: 18px;
-      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.3);
       line-height: 1.25;
     }
     .guide-card {
-      background-color: #F8FAFC;
-      border: 4px solid #CBD5E1;
+      background-color: #F3EDE1;
+      border: 4px solid #C7BEB0;
       border-radius: 20px;
       padding: 18px 12px;
       margin-bottom: 16px;
     }
     .guide-card.highlight {
       background-color: #ECFDF5;
-      border-color: #10B981;
+      border-color: #059669;
     }
     .guide-card.alarm-focus {
-      background-color: #FFFBEB;
-      border-color: #F59E0B;
+      background-color: #FEF9E7;
+      border-color: #D97706;
     }
     .guide-step-title {
       font-size: clamp(30px, 9.6cqw, 40px);
       font-weight: 900;
-      color: #0F172A;
+      color: #1C1917;
       line-height: 1.25;
       margin-bottom: 12px;
     }
     .guide-step-body {
       font-size: clamp(27px, 8.6cqw, 36px);
-      color: #1E293B;
+      color: #292524;
       font-weight: 900;
       line-height: 1.45;
     }
     .guide-visual-box {
-      background-color: #FFFFFF;
-      border: 3px dashed #94A3B8;
+      background-color: #FAF6EE;
+      border: 3px dashed #A8A29E;
       border-radius: 14px;
       padding: 14px 10px;
       margin-top: 12px;
@@ -910,7 +910,7 @@
 
     .close-modal-btn {
       width: 100%;
-      background-color: #334155;
+      background-color: #44403C;
       color: #FFFFFF;
       border: none;
       font-size: clamp(28px, 9cqw, 38px);
@@ -1102,13 +1102,13 @@
   <div class="modal-overlay" id="voice-alarm-modal" onclick="if(event.target === this) closeVoiceAlarmModal()">
     <div class="modal-card" style="border-color: #D97706;">
       <div class="modal-title" style="color: #B45309;">🗣️ 關螢幕也會大聲叫的秘訣</div>
-      <div style="font-size: clamp(24px, 7.6cqw, 32px); font-weight: 900; color: #1E293B; line-height: 1.45; text-align: center;">
+      <div style="font-size: clamp(24px, 7.6cqw, 32px); font-weight: 900; color: #292524; line-height: 1.45; text-align: center;">
         長按手機側邊<strong>【電源鍵】</strong>（或直接喊出），對手機講這句話：
       </div>
       <div class="voice-phrase-box" id="voice-alarm-phrase">
         「Hey Google，設定 15 點 鬧鐘」
       </div>
-      <div style="font-size: clamp(22px, 6.8cqw, 28px); font-weight: 800; color: #475569; text-align: center; line-height: 1.4; margin-bottom: 14px;">
+      <div style="font-size: clamp(22px, 6.8cqw, 28px); font-weight: 800; color: #57534E; text-align: center; line-height: 1.4; margin-bottom: 14px;">
         手機內建時鐘就會自動幫您設好大聲鬧鐘，關螢幕放口袋也 100% 準時響鈴！
       </div>
       <button type="button" class="play-guide-btn" id="replay-voice-phrase-btn" style="background: linear-gradient(145deg, #D97706, #B45309);">🔊 再念一次口訣給我聽</button>
@@ -1136,7 +1136,7 @@
 
   <!-- 語音錄音版：備忘錄改善建議彈窗 -->
   <div class="modal-overlay" id="feedback-modal" onclick="if(event.target === this) closeFeedbackModal()">
-    <div class="modal-card" style="border-color: #06C755;">
+    <div class="modal-card" style="border-color: #05B34C;">
       <div class="modal-title">🎙️ 備忘錄改善建議</div>
       <button type="button" id="fb-mic-btn" class="voice-fb-btn" onclick="toggleFeedbackRecord()">🔴 點這裡，用講的說出建議</button>
       <div id="fb-mic-tip" style="font-size: 24px; color: #DC2626; font-weight: 900; text-align: center; margin-bottom: 10px;"></div>
@@ -1148,7 +1148,7 @@
 
   <!-- 圖文並茂特大字使用教學視窗（銀髮族白話超詳細版） -->
   <div class="modal-overlay" id="guide-modal" onclick="if(event.target === this) closeGuideModal()">
-    <div class="modal-card" style="border-color: #10B981;">
+    <div class="modal-card" style="border-color: #059669;">
       <div class="modal-title">📖 美茉莉使用教學</div>
       <button class="play-guide-btn" onclick="playFullVoiceGuide()">🔊 點這裡，語音念給您聽</button>
 
@@ -1158,7 +1158,7 @@
         <div class="guide-step-body">
           把「美茉莉」放到手機桌面，以後就像點 App 一樣，點一下就能打開，不用每次找網址！
         </div>
-        <div class="guide-visual-box" style="color:#065F46; border-color:#10B981;">
+        <div class="guide-visual-box" style="color:#065F46; border-color:#059669;">
           🤖 <strong>安卓手機（三星等）</strong>：<br>
           點畫面角落 <strong>【⋮ / 三條線】</strong> ➔ 選 <strong>【加到主畫面】</strong><br><br>
           🍎 <strong>蘋果手機（iPhone）</strong>：<br>
@@ -1201,7 +1201,7 @@
           <strong>2. 關螢幕也會大聲叫的真鬧鐘（重要吃藥、回診必用！）</strong>：<br>
           長按手機側邊<strong>【電源鍵】</strong>（或直接對手機喊），講出下面這句口訣，手機內建時鐘就會自動設好大聲鬧鐘，<strong>關螢幕放口袋也 100% 準時大聲響</strong>：
         </div>
-        <div class="guide-visual-box" style="color:#92400E; border-color:#F59E0B; background:#FEF3C7;">
+        <div class="guide-visual-box" style="color:#92400E; border-color:#D97706; background:#FEF3C7;">
           🤖 <strong>安卓手機對它講</strong>：<br>
           「<strong>Hey Google，設定下午 3 點鬧鐘</strong>」<br><br>
           🍎 <strong>蘋果手機對它講</strong>：<br>
@@ -1216,7 +1216,7 @@
         <div class="guide-step-body">
           在「記下的行程清單」裡，按綠色大按鈕，就能直接把提醒內容傳 LINE 告訴家人或朋友：
         </div>
-        <div class="guide-visual-box" style="background:#06C755; color:#FFFFFF; border:none;">
+        <div class="guide-visual-box" style="background:#05B34C; color:#FFFFFF; border:none;">
           📲 傳 LINE 給親友
         </div>
       </div>

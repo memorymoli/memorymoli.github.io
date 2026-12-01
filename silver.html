@@ -140,6 +140,38 @@
       text-shadow: 0 2px 6px rgba(220, 38, 38, 0.18);
     }
 
+    /* 置頂「使用教學」醒目大按鈕（位於銀髮備忘錄下方） */
+    .top-guide-wrap {
+      container-type: inline-size;
+      width: 100%;
+      max-width: 520px;
+      margin-bottom: 16px;
+    }
+    .top-guide-btn {
+      width: 100%;
+      background-color: #FCE7F3;
+      border: 4px solid #F472B6;
+      color: #BE185D;
+      font-size: clamp(28px, 9.4cqw, 40px);
+      font-weight: 900;
+      padding: 16px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 5px 14px rgba(190, 24, 93, 0.16);
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.2;
+    }
+    .top-guide-btn span.icon {
+      font-size: clamp(36px, 11.5cqw, 48px);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
     /* PWA 安裝提示橫幅 */
     .pwa-install-banner {
       display: none;
@@ -471,7 +503,6 @@
       line-height: 1.2;
     }
 
-    .cat-guide { background-color: #FCE7F3; border-color: #FBCFE8; color: #BE185D; }
     .cat-nou { background-color: #E0E7FF; border-color: #C7D2FE; color: #3730A3; }
     .link-box { background-color: #F8FAFC; border: 4px solid #CBD5E1; color: #1E293B; }
     .cat-fraud { background-color: #FEE2E2; border-color: #FCA5A5; color: #991B1B; }
@@ -806,7 +837,7 @@
     }
 
     /* ==========================================================
-       圖文並茂特大字使用教學專用樣式（全區字體放到最大）
+       圖文並茂特大字使用教學專用樣式（全區字體放到最大、長輩易懂版）
        ========================================================== */
     .play-guide-btn {
       width: 100%;
@@ -833,18 +864,22 @@
       background-color: #ECFDF5;
       border-color: #10B981;
     }
+    .guide-card.alarm-focus {
+      background-color: #FFFBEB;
+      border-color: #F59E0B;
+    }
     .guide-step-title {
       font-size: clamp(30px, 9.6cqw, 40px);
       font-weight: 900;
       color: #0F172A;
       line-height: 1.25;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .guide-step-body {
       font-size: clamp(27px, 8.6cqw, 36px);
       color: #1E293B;
       font-weight: 900;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .guide-visual-box {
       background-color: #FFFFFF;
@@ -909,6 +944,14 @@
     <div class="sub-title">銀髮備忘錄</div>
   </header>
 
+  <!-- 置頂「使用教學」大按鈕（移到銀髮備忘錄正下方） -->
+  <div class="top-guide-wrap">
+    <button type="button" class="top-guide-btn" onclick="openGuideModal()">
+      <span class="icon">📖</span>
+      <span>使用教學</span>
+    </button>
+  </div>
+
   <!-- PWA 一鍵安裝到桌面提示 -->
   <div class="pwa-install-banner" id="pwa-install-banner">
     <button type="button" class="pwa-install-btn" id="pwa-install-btn">📲 點這裡把「美茉莉」放到手機桌面</button>
@@ -972,13 +1015,7 @@
     <div class="section-label">銀髮生活</div>
 
     <div class="life-stack-1x">
-      <!-- 1. 使用教學 -->
-      <button class="life-box-full cat-guide" onclick="openGuideModal()">
-        <span class="icon">📖</span>
-        <span>使用教學</span>
-      </button>
-
-      <!-- 2. 居家無障礙空間諮詢 -->
+      <!-- 1. 居家無障礙空間諮詢 -->
       <div class="facility-card-full">
         <div class="facility-title">🛠️ 居家無障礙空間諮詢</div>
         <div class="sub-link-row-2">
@@ -987,7 +1024,7 @@
         </div>
       </div>
 
-      <!-- 3. 終身學習（空中大學） -->
+      <!-- 2. 終身學習（空中大學） -->
       <a href="https://www.nou.edu.tw" target="_blank" rel="noopener noreferrer" class="life-box-full cat-nou">
         <span class="icon">🎓</span>
         <div class="life-text-wrap">
@@ -996,7 +1033,7 @@
         </div>
       </a>
 
-      <!-- 4. 老當益壯（中高齡就業） -->
+      <!-- 3. 老當益壯（中高齡就業） -->
       <a href="https://45plus.wda.gov.tw" target="_blank" rel="noopener noreferrer" class="life-box-full link-box">
         <span class="icon">💼</span>
         <div class="life-text-wrap">
@@ -1005,7 +1042,7 @@
         </div>
       </a>
 
-      <!-- 5. 防詐騙提醒（165 官網） -->
+      <!-- 4. 防詐騙提醒（165 官網） -->
       <a href="https://165.npa.gov.tw" target="_blank" rel="noopener noreferrer" class="life-box-full cat-fraud">
         <span class="icon">🛡️</span>
         <div class="life-text-wrap">
@@ -1014,7 +1051,7 @@
         </div>
       </a>
 
-      <!-- 6. 計程車叫車 -->
+      <!-- 5. 計程車叫車 -->
       <div class="taxi-card-full">
         <div class="facility-title">🚕 計程車叫車</div>
         <div class="sub-link-col-1">
@@ -1023,25 +1060,25 @@
         </div>
       </div>
 
-      <!-- 7. 心靈有方 -->
+      <!-- 6. 心靈有方 -->
       <a href="https://m.youtube.com/watch?v=9BBPtPXkCX4&pp=ygUM5aWJ5YWD5pu46Zmi" target="_blank" rel="noopener noreferrer" class="life-box-full cat-mind">
         <span class="icon">🧘</span>
         <span>心靈有方</span>
       </a>
 
-      <!-- 8. 每日一唱（每次點入都隨機不同歌單） -->
+      <!-- 7. 每日一唱（每次點入都隨機不同歌單） -->
       <button type="button" class="life-box-full cat-sing" onclick="openRandomSing()">
         <span class="icon">🎤</span>
         <span>每日一唱</span>
       </button>
 
-      <!-- 9. 每日一笑（每次點入都隨機不同主題） -->
+      <!-- 8. 每日一笑（每次點入都隨機不同主題） -->
       <button type="button" class="life-box-full cat-laugh" onclick="openRandomLaugh()">
         <span class="icon">😄</span>
         <span>每日一笑</span>
       </button>
 
-      <!-- 10. 備忘錄改善建議 -->
+      <!-- 9. 備忘錄改善建議 -->
       <button class="life-box-full cat-feedback" onclick="openFeedbackModal()">
         <span class="icon">🎙️</span>
         <span>備忘錄改善建議</span>
@@ -1108,51 +1145,75 @@
     </div>
   </div>
 
-  <!-- 圖文並茂特大字使用教學視窗（字體全面放到最大） -->
+  <!-- 圖文並茂特大字使用教學視窗（銀髮族白話超詳細版） -->
   <div class="modal-overlay" id="guide-modal" onclick="if(event.target === this) closeGuideModal()">
     <div class="modal-card" style="border-color: #10B981;">
       <div class="modal-title">📖 美茉莉使用教學</div>
       <button class="play-guide-btn" onclick="playFullVoiceGuide()">🔊 點這裡，語音念給您聽</button>
 
+      <!-- 準備動作：放到手機桌面 -->
       <div class="guide-card highlight">
-        <div class="guide-step-title" style="color: #047857;">📱 先把「美茉莉」放到手機桌面</div>
+        <div class="guide-step-title" style="color: #047857;">📱 準備動作：放到手機桌面</div>
         <div class="guide-step-body">
-          以後就像點 App 一樣，全螢幕打開就能用，沒網路也能看清單！
+          把「美茉莉」放到手機桌面，以後就像點 App 一樣，點一下就能打開，不用每次找網址！
         </div>
         <div class="guide-visual-box" style="color:#065F46; border-color:#10B981;">
-          🤖 <strong>安卓手機</strong>：點選單 <strong>【⋮ / 三條線】</strong> ➔ 選 <strong>【加到主畫面】</strong><br><br>
-          🍎 <strong>蘋果手機</strong>：點下方中間 <strong>【↑】</strong> ➔ 選 <strong>【加入主畫面】</strong>
+          🤖 <strong>安卓手機（三星等）</strong>：<br>
+          點畫面角落 <strong>【⋮ / 三條線】</strong> ➔ 選 <strong>【加到主畫面】</strong><br><br>
+          🍎 <strong>蘋果手機（iPhone）</strong>：<br>
+          點最下方中間 <strong>【↑ 分享鈕】</strong> ➔ 選 <strong>【加入主畫面】</strong>
         </div>
       </div>
 
+      <!-- 第一步：用講的記下來 -->
       <div class="guide-card">
-        <div class="guide-step-title">👆 第一步：點大按鈕直接說話</div>
+        <div class="guide-step-title">👆 第一步：點按鈕直接講話</div>
         <div class="guide-step-body">
-          不用打字！直接點下面任一個彩色大按鈕，聽到聲音後就開始講話：
+          完全不用打字！先點下面任一個彩色大按鈕，聽到聲音說「錄音開始」後，直接對著手機講出<strong>「幾點要做什麼事」</strong>：
         </div>
         <div class="guide-mini-pills">
-          <span class="mini-pill cat-daily">📝 一般日常</span>
-          <span class="mini-pill cat-hosp">🏥 回診</span>
-          <span class="mini-pill cat-fit">🏃 運動健身</span>
-          <span class="mini-pill cat-med">💊 吃藥</span>
+          <span class="mini-pill cat-daily">📝 一般日常（例：下午四點買菜）</span>
+          <span class="mini-pill cat-hosp">🏥 回診（例：上午九點心臟科回診）</span>
+          <span class="mini-pill cat-fit">🏃 運動健身（例：晚上七點散步）</span>
+          <span class="mini-pill cat-med">💊 吃藥（例：下午三點吃血壓藥）</span>
         </div>
       </div>
 
+      <!-- 第二步：按藍色大按鈕存起來 -->
       <div class="guide-card">
-        <div class="guide-step-title">🗣️ 第二步：關螢幕也要響鬧鐘</div>
+        <div class="guide-step-title">💾 第二步：按藍色按鈕存起來</div>
         <div class="guide-step-body">
-          重要吃藥或回診，請長按手機<strong>【電源鍵】</strong>，直接對手機講一句話：
+          講完話後，檢查文字與時間都對了，就按下面這顆藍色大按鈕，事情就會存進下方的「行程清單」：
+        </div>
+        <div class="guide-visual-box" style="background:#0284C7; color:#FFFFFF; border:none;">
+          ＋ 記下來並設定提醒
+        </div>
+      </div>
+
+      <!-- 第三步：鬧鐘怎麼設才會關螢幕大聲叫（超詳細白話說明） -->
+      <div class="guide-card alarm-focus">
+        <div class="guide-step-title" style="color: #B45309;">⏰ 第三步：鬧鐘怎麼設才會響？</div>
+        <div class="guide-step-body">
+          有<strong>兩種提醒方式</strong>，請依重要程度選擇：<br><br>
+          <strong>1. 網頁提醒（螢幕開著才會叫）</strong>：<br>
+          如果在網頁上選了「提醒時間」，時間到時<strong>必須讓網頁畫面開著</strong>才會語音提醒；如果把手機螢幕按黑放口袋，網頁會被手機省電停掉，就不會叫。<br><br>
+          <strong>2. 關螢幕也會大聲叫的真鬧鐘（重要吃藥、回診必用！）</strong>：<br>
+          長按手機側邊<strong>【電源鍵】</strong>（或直接對手機喊），講出下面這句口訣，手機內建時鐘就會自動設好大聲鬧鐘，<strong>關螢幕放口袋也 100% 準時大聲響</strong>：
         </div>
         <div class="guide-visual-box" style="color:#92400E; border-color:#F59E0B; background:#FEF3C7;">
-          🤖 安卓講：<br>「<strong>Hey Google，設定下午 3 點鬧鐘</strong>」<br><br>
-          🍎 蘋果講：<br>「<strong>Hey Siri，設定下午 3 點鬧鐘</strong>」
+          🤖 <strong>安卓手機對它講</strong>：<br>
+          「<strong>Hey Google，設定下午 3 點鬧鐘</strong>」<br><br>
+          🍎 <strong>蘋果手機對它講</strong>：<br>
+          「<strong>Hey Siri，設定下午 3 點鬧鐘</strong>」<br><br>
+          💡 <em>小秘訣：存好行程後，清單裡也有橘黃色「點我看口訣」按鈕，按下去就會直接念口訣教您怎麼講！</em>
         </div>
       </div>
 
+      <!-- 第四步：傳 LINE 給親友 -->
       <div class="guide-card">
-        <div class="guide-step-title">📲 第三步：傳 LINE 給親友</div>
+        <div class="guide-step-title">📲 第四步：傳 LINE 給親友</div>
         <div class="guide-step-body">
-          在下方清單中，按綠色大按鈕就能直接傳 LINE 告訴親友或自己留存：
+          在「記下的行程清單」裡，按綠色大按鈕，就能直接把提醒內容傳 LINE 告訴家人或朋友：
         </div>
         <div class="guide-visual-box" style="background:#06C755; color:#FFFFFF; border:none;">
           📲 傳 LINE 給親友
@@ -1778,7 +1839,7 @@
     }
 
     function playFullVoiceGuide() {
-      const fullText = `歡迎使用美茉莉銀髮備忘錄！想把美茉莉放到手機桌面，安卓手機請點選單，選加到主畫面。蘋果手機請點下方中間分享鈕，選加入主畫面。使用時，第一步，直接點選一般日常、回診、運動健身或吃藥這四個大按鈕，聽到提示音後就開始講話！第二步，如果重要吃藥或回診，希望關螢幕也會大聲響鬧鐘，請長按手機側邊電源鍵，直接對手機說：${VOICE_ASSISTANT_NAME}，設定下午三點鬧鐘！第三步，按綠色特大按鈕，就能傳 LINE 給親友囉！`;
+      const fullText = `歡迎使用美茉莉銀髮備忘錄！準備動作，想把美茉莉放到手機桌面，安卓手機請點角落選單，選加到主畫面。蘋果手機請點下方中間分享鈕，選加入主畫面。使用時，第一步，完全不用打字，直接點選一般日常、回診、運動健身或吃藥這四個彩色大按鈕，聽到聲音說錄音開始後，直接講出幾點要做什麼事！第二步，講完話後，按下面的藍色大按鈕，記下來並設定提醒，就會存進下方的行程清單。第三步，關於鬧鐘怎麼設才會響，有兩種方式：第一，如果在網頁選了時間，必須讓網頁畫面開著才會語音提醒；如果把螢幕按黑放口袋，網頁不會叫。第二，重要吃藥或回診，想要關螢幕放口袋也大聲響鬧鐘，請長按手機側邊電源鍵，直接對手機講：${VOICE_ASSISTANT_NAME}，設定下午三點鬧鐘！存好行程後，清單裡也有橘黃色點我看口訣按鈕，按下去就會直接念口訣教您！第四步，按綠色大按鈕，就能傳 LINE 給親友囉！`;
       speak(fullText);
     }
 

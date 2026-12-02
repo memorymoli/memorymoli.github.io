@@ -50,6 +50,71 @@
       padding: 10px 10px 28px 10px;
     }
 
+    /* ==========================================================
+       LINE 內建瀏覽器偵測警告橫幅（僅在 LINE 裡打開時自動出現）
+       ========================================================== */
+    .line-warning-card {
+      display: none;
+      container-type: inline-size;
+      width: 100%;
+      max-width: 520px;
+      background-color: #FEF2F2;
+      border: 4px solid #DC2626;
+      border-radius: 22px;
+      padding: 16px 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.25);
+      text-align: center;
+      overflow: hidden;
+    }
+    .line-warning-card.highlight-shake {
+      animation: warnPulse 0.6s ease 2;
+    }
+    @keyframes warnPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.35); }
+    }
+    .line-warn-title {
+      font-size: clamp(28px, 9.2cqw, 38px);
+      font-weight: 900;
+      color: #B91C1C;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .line-warn-desc {
+      font-size: clamp(23px, 7.4cqw, 30px);
+      font-weight: 900;
+      color: #1C1917;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .line-jump-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(145deg, #DC2626, #B91C1C);
+      color: #FFFFFF;
+      border: none;
+      font-size: clamp(25px, 8cqw, 34px);
+      font-weight: 900;
+      padding: 18px 10px;
+      border-radius: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 12px;
+      box-shadow: 0 5px 14px rgba(220, 38, 38, 0.35);
+      line-height: 1.25;
+    }
+    .line-manual-steps {
+      background-color: #FEF3C7;
+      border: 3px dashed #D97706;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: clamp(22px, 7cqw, 28px);
+      font-weight: 900;
+      color: #92400E;
+      line-height: 1.45;
+    }
+
     /* 頂部看板：採用容器自適應 (cqw)，任何機型寬度都完美貼合 */
     .dashboard-card {
       container-type: inline-size;
@@ -925,6 +990,20 @@
 </head>
 <body>
 
+  <!-- 偵測到 LINE 內建瀏覽器時自動顯示的特大字切換提醒卡片 -->
+  <div class="line-warning-card" id="line-browser-warning">
+    <div class="line-warn-title">⚠️ 目前在 LINE 裡面打開<br>沒有語音講話功能！</div>
+    <div class="line-warn-desc">
+      LINE 限制了麥克風與說話聲音，請切換到手機原本的瀏覽器就能正常講話囉！
+    </div>
+    <button type="button" class="line-jump-btn" id="line-jump-btn" onclick="jumpOutOfLine()">
+      🚀 點這裡，直接用瀏覽器打開
+    </button>
+    <div class="line-manual-steps" id="line-manual-steps">
+      👉 若沒自動跳轉，請按畫面最右下角 <strong>【⋮ 三個點】</strong> ➔ 選 <strong>【使用預設瀏覽器開啟】</strong>
+    </div>
+  </div>
+
   <!-- 最上層：天氣、日期、時間各占一行放到最大且不出框 -->
   <div class="dashboard-card">
     <div class="weather-row">
@@ -1156,7 +1235,8 @@
       <div class="guide-card highlight">
         <div class="guide-step-title" style="color: #047857;">📱 準備動作：放到手機桌面</div>
         <div class="guide-step-body">
-          把「美茉莉」放到手機桌面，以後就像點 App 一樣，點一下就能打開，不用每次找網址！
+          把「美茉莉」放到手機桌面，以後就像點 App 一樣，點一下就能打開，不用每次找網址！<br><br>
+          <strong>※ 注意：若從 LINE 裡點開，請先按右下角【⋮】選【使用預設瀏覽器開啟】才會有語音喔！</strong>
         </div>
         <div class="guide-visual-box" style="color:#065F46; border-color:#059669;">
           🤖 <strong>安卓手機（三星等）</strong>：<br>
@@ -1246,9 +1326,48 @@
     let fbRecognition = null;
     let fbPhrases = [];
 
-    // 自動辨識使用者是否為蘋果手機 (iPhone / iPad)
+    // 自動辨識使用者裝置與是否位於 LINE 內建瀏覽器
     const IS_APPLE_DEVICE = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const IS_LINE_BROWSER = /\bLine\//i.test(navigator.userAgent);
     const VOICE_ASSISTANT_NAME = IS_APPLE_DEVICE ? 'Hey Siri' : 'Hey Google';
+
+    // 初始化偵測 LINE 內建瀏覽器
+    function checkLineBrowser() {
+      if (!IS_LINE_BROWSER) return;
+      const warnCard = document.getElementById('line-browser-warning');
+      const manualBox = document.getElementById('line-manual-steps');
+      const jumpBtn = document.getElementById('line-jump-btn');
+
+      if (warnCard) warnCard.style.display = 'block';
+
+      if (IS_APPLE_DEVICE) {
+        if (jumpBtn) jumpBtn.style.display = 'none';
+        if (manualBox) {
+          manualBox.innerHTML = '👉 請按畫面最右下角 <strong>【分享圖示】</strong> ➔ 選 <strong>【以 Safari 開啟】</strong>';
+        }
+      } else {
+        if (manualBox) {
+          manualBox.innerHTML = '👉 若沒自動跳轉，請按畫面最右下角 <strong>【⋮ 三個點】</strong> ➔ 選 <strong>【使用預設瀏覽器開啟】</strong>';
+        }
+      }
+    }
+    checkLineBrowser();
+
+    // 嘗試從 LINE 內建瀏覽器一鍵跳轉至外部預設瀏覽器
+    function jumpOutOfLine() {
+      const targetUrl = 'https://memorymoli.github.io/silver';
+      const urlWithParam = targetUrl + '?openExternalBrowser=1';
+
+      // 先透過 LINE 官方外部瀏覽器參數重新導向
+      window.location.href = urlWithParam;
+
+      // 若 0.8 秒後仍停留在原頁，再用 Android Intent 呼叫 Chrome
+      setTimeout(() => {
+        if (!IS_APPLE_DEVICE) {
+          window.location.href = 'intent://memorymoli.github.io/silver#Intent;scheme=https;package=com.android.chrome;end';
+        }
+      }, 800);
+    }
 
     // 註冊 PWA Service Worker（支援離線開啟）
     if ('serviceWorker' in navigator) {
@@ -1616,8 +1735,20 @@
       updateAlarmDisplay();
     }
 
-    // 5. 點選分類按鈕
+    // 5. 點選分類按鈕（若在 LINE 內建瀏覽器則自動提醒切換）
     function selectAndRecord(cat, btn) {
+      if (IS_LINE_BROWSER) {
+        const warnCard = document.getElementById('line-browser-warning');
+        if (warnCard) {
+          warnCard.style.display = 'block';
+          warnCard.classList.remove('highlight-shake');
+          void warnCard.offsetWidth;
+          warnCard.classList.add('highlight-shake');
+          warnCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
       if (isRecording && currentCategory === cat) {
         stopRecord();
         return;
